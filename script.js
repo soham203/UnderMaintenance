@@ -211,23 +211,26 @@ autoAnimateProgress();
 // 4. Countdown Timer
 // ——————————————————————————————————————
 function setCountdown() {
-  // Set maintenance end to 4 hours from now
-  const endTime = new Date(Date.now() + 4 * 60 * 60 * 1000);
+  // Set maintenance end to 2 weeks from now
+  const endTime = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
 
   function tick() {
     const now = new Date();
     let diff = endTime - now;
     if (diff < 0) diff = 0;
 
-    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
+    const dEl = document.querySelector('#countDays .countdown-value');
     const hEl = document.querySelector('#countHours .countdown-value');
     const mEl = document.querySelector('#countMinutes .countdown-value');
     const sEl = document.querySelector('#countSeconds .countdown-value');
 
     // Animate change
+    updateCountdownCard(dEl, String(days).padStart(2, '0'));
     updateCountdownCard(hEl, String(hours).padStart(2, '0'));
     updateCountdownCard(mEl, String(minutes).padStart(2, '0'));
     updateCountdownCard(sEl, String(seconds).padStart(2, '0'));
